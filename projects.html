@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your Name - Projects</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Auto-Hiding Header -->
+  <header id="header">
+    <div class="container">
+      <nav>
+        <ul>
+          <li><a href="about.html">About Me</a></li>
+          <li><a href="projects.html" class="active">Projects</a></li>
+          <li><a href="resources.html">Resources</a></li>
+          <li><a href="contact.html">Contact Me</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <!-- Projects Section -->
+  <main>
+    <section id="projects">
+      <div class="container">
+        <h1>Projects</h1>
+        <p>Here are some of my recent works:</p>
+        <div class="project-list">
+          <div class="project-item">
+            <h3>Project One</h3>
+            <p>Description of project one.</p>
+          </div>
+          <div class="project-item">
+            <h3>Project Two</h3>
+            <p>Description of project two.</p>
+          </div>
+          <div class="project-item">
+            <h3>Project Three</h3>
+            <p>Description of project three.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>&copy; 2025 Your Name. All rights reserved.</p>
+    </div>
+  </footer>
+  <!-- JavaScript for Auto-Hiding Header -->
+  <script>
+    let lastScrollTop = 0;
+    const header = document.getElementById("header");
+    window.addEventListener("scroll", () => {
+      let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+      if (scrollTop > lastScrollTop) {
+          header.classList.add("hidden");
+      } else {
+          header.classList.remove("hidden");
+      }
+      lastScrollTop = scrollTop;
+    });
+  </script>
+</body>
+</html>
