@@ -120,6 +120,7 @@ dialog {
   color: var(--ink);
   overscroll-behavior: contain;
 }
+dialog:focus-visible { outline: none; }
 dialog::backdrop { background: rgb(15 17 19 / .65); }
 dialog form { position: sticky; top: 0; display: flex; justify-content: flex-end; padding: 12px clamp(20px, 5vw, 48px); background: #fff; }
 dialog button {
