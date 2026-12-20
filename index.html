@@ -243,7 +243,7 @@
             <li>Wrote the C++ firmware for an Arduino Nano, using the AccelStepper library. One button press runs a whole leg: move, clamp, drill and retract at each hole.</li>
             <li>Put air-pressure monitoring on a second Arduino. The drill won't start below 100 PSI, and it shuts off and sounds an alarm if pressure falls below 80 PSI.</li>
             <li>Added checks that the clamp has really closed before drilling and really opened before moving.</li>
-            <li>Designed, soldered and debugged test boards for the drill. A new KiCad board that puts both Arduinos, the relays and every connection in one place is ready to be made.</li>
+            <li>Designed, soldered and debugged the drill's circuit boards. The KiCad layout on GitHub is a newer version, matched to the current firmware, that hasn't been made yet.</li>
           </ul>
         </div>
       </section>
@@ -342,7 +342,7 @@
         <h3>Hardest part</h3>
         <div>
           <p><strong>Raising the clock.</strong> The board supplies 50 MHz, and 1080p at 60 Hz needs about 148.5 MHz.</p>
-          <p><strong>Working out the dithering.</strong> Colors are computed at 8 bits each, but the board's VGA output has only 4. The leftover bits are compared with a small repeating pattern to decide which pixels round up, so gradients look smoother.</p>
+          <p><strong>Working out the dithering.</strong> Colors are computed at 8 bits each, but the board's VGA output has only 4. I XOR each pixel's x and y positions to get a repeating 4×4 pattern shaped like an X, then compare the leftover bits with it to decide which pixels round up. That makes the gradients look smoother.</p>
         </div>
       </section>
       <section>
