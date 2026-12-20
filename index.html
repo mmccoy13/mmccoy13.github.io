@@ -199,11 +199,18 @@
         <div>
           <ul>
             <li>Trained a YOLO26s model to find five common Southern weeds, using 8,956 images from public datasets.</li>
-            <li>Built its TensorRT engine for the Jetson Orin NX's deep learning accelerator (DLA), which leaves the GPU free for navigation. The DLA can't run attention layers, so the model uses convolutional blocks in their place.</li>
-            <li>Got the Orbbec depth camera working over GMSL2. Its deserializer was wired to a different I2C channel than the vendor's configuration expected, so I corrected the device tree and rebuilt the Linux kernel modules.</li>
+            <li>Built its TensorRT engine for the Jetson Orin NX's deep learning accelerator (DLA), which leaves the GPU free for navigation.</li>
+            <li>Brought up the Orbbec Gemini 338Lg depth camera over GMSL2.</li>
             <li>Co-wrote the design report and Final Design Review, and presented the robot to the university's ECE advisory board.</li>
             <li>Now connecting the Jetson to a Teensy 4.1 over CAN FD for drive-motor and spray-arm control, and helping with vSLAM and RTK GNSS navigation.</li>
           </ul>
+        </div>
+      </section>
+      <section>
+        <h3>Hardest part</h3>
+        <div>
+          <p><strong>Fitting the model on the DLA.</strong> The DLA can't run attention layers, so the model's two attention blocks had to become convolutional ones. At FP16 it still took 105 ms per frame. INT8 cut that to 12 ms and cost some accuracy.</p>
+          <p><strong>Bringing up the camera.</strong> It wouldn't start because its deserializer was wired to a different I2C channel than the vendor's configuration expected. I traced the problem, corrected the device tree and rebuilt the Linux kernel modules.</p>
         </div>
       </section>
       <section>
@@ -255,6 +262,8 @@
             <div><dt>faster production</dt><dd>25%</dd></div>
             <div><dt>better alignment</dt><dd>70%</dd></div>
           </dl>
+          <p>I measured speed over 10 minutes against a person using a drill and a jig. Alignment compares where each hole landed with where it should have been.</p>
+          <p>The holes also go in straight down, where a person drilling by hand usually goes in at a slight angle.</p>
         </div>
       </section>
     </div>
@@ -279,6 +288,12 @@
             <li>Wrote a Python script that fetches each day's puzzle from the New York Times on a cron schedule.</li>
             <li>Wrote a shell installer that sets up the dependencies, builds the game and schedules it.</li>
           </ul>
+        </div>
+      </section>
+      <section>
+        <h3>Hardest part</h3>
+        <div>
+          <p>Tuning the panel to run at a high refresh rate and still look good, on a computer as small as the Raspberry Pi Zero 2 W.</p>
         </div>
       </section>
       <section>
@@ -316,6 +331,13 @@
             <li>Used Intel's ALTPLL block to generate the pixel clock.</li>
             <li>Built a rendering engine in hardware that draws geometric shapes and moving patterns.</li>
           </ul>
+        </div>
+      </section>
+      <section>
+        <h3>Hardest part</h3>
+        <div>
+          <p><strong>Raising the clock.</strong> The board supplies 50 MHz, and 1080p at 60 Hz needs 148.5 MHz.</p>
+          <p><strong>Working out the dithering.</strong> The board's VGA output has only 4 bits per color, so in-between shades have to be dithered.</p>
         </div>
       </section>
       <section>
