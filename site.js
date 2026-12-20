@@ -3,7 +3,7 @@
 const ANSWER = "MYLES";
 const OFF = "#121212", OUTLINE = "#3a3a3c", MISS = "#141414", UNUSED = "#464646";
 const GREEN = "#6aaa64", YELLOW = "#c9b458", WHITE = "#fff";
-const FLIP_MS = 260, TILE = 10;
+const TILE = 10;
 
 // 5x6 letters, one 5-bit number per row
 const GLYPHS = {
@@ -28,8 +28,7 @@ function drawLetter(ctx, letter, x, y) {
   });
 }
 
-// `progress` counts flipped tiles: 7.5 means one full row, two tiles, and a third halfway over.
-function drawBoard(ctx, guesses, progress) {
+function drawBoard(ctx, guesses) {
   ctx.fillStyle = OFF;
   ctx.fillRect(0, 0, 64, 128);
   [..."WORDLE"].forEach((letter, i) => drawLetter(ctx, letter, 12 + i * 7, 5));
@@ -39,18 +38,15 @@ function drawBoard(ctx, guesses, progress) {
     const row = Math.floor(i / 5), col = i % 5;
     const x = 3 + col * 12, y = 16 + row * 11;
     const letter = guesses[row]?.[col];
-    const turn = Math.min(Math.max(progress - i, 0), 1);
-
-    if (!letter || turn === 0) {
+    if (!letter) {
       ctx.strokeStyle = OUTLINE;
       ctx.strokeRect(x + .5, y + .5, TILE - 1, TILE - 1);
       continue;
     }
-    const height = Math.round(Math.abs(1 - 2 * turn) * TILE);
-    ctx.fillStyle = turn < .5 ? UNUSED : score(letter, col);
-    ctx.fillRect(x, y + (TILE - height) / 2, TILE, height);
-    if (height === TILE) drawLetter(ctx, letter, x + 2, y + 2);
-    if (turn === 1 && keyColors[letter] !== GREEN) keyColors[letter] = score(letter, col);
+    ctx.fillStyle = score(letter, col);
+    ctx.fillRect(x, y, TILE, TILE);
+    drawLetter(ctx, letter, x + 2, y + 2);
+    if (keyColors[letter] !== GREEN) keyColors[letter] = score(letter, col);
   }
 
   KEYBOARD.forEach((keys, row) => {
@@ -62,24 +58,8 @@ function drawBoard(ctx, guesses, progress) {
   });
 }
 
-const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
-
 for (const canvas of document.querySelectorAll(".led")) {
-  const ctx = canvas.getContext("2d");
-  const guesses = canvas.dataset.guesses.split(" ");
-  const total = guesses.length * 5;
-
-  if (!("animate" in canvas.dataset) || reducedMotion) {
-    drawBoard(ctx, guesses, total);
-    continue;
-  }
-  let start;
-  requestAnimationFrame(function frame(now) {
-    start ??= now;
-    const progress = Math.min((now - start) / FLIP_MS, total);
-    drawBoard(ctx, guesses, progress);
-    if (progress < total) requestAnimationFrame(frame);
-  });
+  drawBoard(canvas.getContext("2d"), canvas.dataset.guesses.split(" "));
 }
 
 // Project panels. The URL hash follows the open panel, so #neco can be linked to
