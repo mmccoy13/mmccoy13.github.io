@@ -243,8 +243,14 @@
             <li>Wrote the C++ firmware for an Arduino Nano, using the AccelStepper library. One button press runs a whole leg: move, clamp, drill and retract at each hole.</li>
             <li>Put air-pressure monitoring on a second Arduino. The drill won't start below 100 PSI, and it shuts off and sounds an alarm if pressure falls below 80 PSI.</li>
             <li>Added checks that the clamp has really closed before drilling and really opened before moving.</li>
-            <li>Designed test boards in KiCad that join both Arduinos to the relays, sensors and motor drivers, then soldered and debugged them.</li>
+            <li>Designed, soldered and debugged test boards for the drill. A new KiCad board that puts both Arduinos, the relays and every connection in one place is ready to be made.</li>
           </ul>
+        </div>
+      </section>
+      <section>
+        <h3>Hardest part</h3>
+        <div>
+          <p>Wiring it all together and debugging it. Two Arduinos, two stepper motors, the air valves, the home switches and the pressure sensor all have to work together before the drill can run.</p>
         </div>
       </section>
       <section>
