@@ -3,61 +3,339 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Your Name - About Me</title>
+  <title>Myles McCoy, Computer Engineer</title>
+  <meta name="description" content="Myles McCoy is a computer engineering senior at Mississippi State University working on embedded systems, FPGAs and robotics.">
+  <meta property="og:title" content="Myles McCoy, Computer Engineer">
+  <meta property="og:description" content="Embedded systems, FPGA and robotics projects.">
+  <meta name="theme-color" content="#5d1725">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Crect width='10' height='10' fill='%235d1725'/%3E%3Cpath d='M2 8V2l3 3 3-3v6' fill='none' stroke='%23fff' stroke-width='1.5'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
   <link rel="stylesheet" href="style.css">
+  <script src="site.js" defer></script>
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
 
-  <!-- Auto-Hiding Header -->
-  <header id="header">
-    <div class="container">
-      <nav>
-        <ul>
-          <li><a href="about.html" class="active">About Me</a></li>
-          <li><a href="projects.html">Projects</a></li>
-          <li><a href="resources.html">Resources</a></li>
-          <li><a href="contact.html">Contact Me</a></li>
-        </ul>
-      </nav>
-    </div>
+  <header>
+    <a class="brand" href="#top">Myles McCoy</a>
+    <nav aria-label="Main">
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
   </header>
 
-  <!-- About Me Section -->
-  <main>
-    <section id="about">
-      <div class="container">
-        <h1>Your Name</h1>
-        <p>Welcome! I am a [your profession] passionate about [your passion]. Here, I share my story, skills, and experiences.</p>
-        <!-- Optional Profile Picture -->
-        <img src="profile.jpg" alt="Profile Picture">
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="intro">
+        <img class="portrait" src="assets/myles-mccoy.webp" width="640" height="640" alt="Myles McCoy, smiling, in a maroon blazer and striped tie">
+        <h1>Myles McCoy</h1>
+        <p>I'm a computer engineering senior at Mississippi State University. I work on embedded systems: camera drivers, FPGA logic, motor control and the software that runs on top of them.</p>
+        <p class="actions">
+          <a class="button" href="#projects">See my projects</a>
+          <a class="button outline" href="Myles_McCoy_Resume.pdf">View resume</a>
+        </p>
+      </div>
+      <figure class="panel">
+        <div class="bezel"><canvas class="led" width="64" height="128" data-guesses="LOGIC PIXEL CODES MYLES" data-animate role="img" aria-label="LED matrix showing a solved Wordle board. The answer is MYLES."></canvas></div>
+        <figcaption>Drawn from my <a href="#wordle">LED Wordle game</a></figcaption>
+      </figure>
+    </section>
+
+    <section class="projects" id="projects">
+      <h2>Projects</h2>
+
+      <div class="cards">
+        <article class="card">
+          <div class="art">
+            <svg viewBox="0 95 800 450" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of a field from above. Boxes mark the weeds between crop rows, and a spray arm reaches one of them.">
+          <defs>
+            <linearGradient id="soil" x2="1" y2="1"><stop stop-color="#7a543b"/><stop offset="1" stop-color="#553725"/></linearGradient>
+            <g id="crop">
+              <ellipse cx="10" cy="14" rx="52" ry="46" fill="#2b1a10" opacity=".35"/>
+              <g fill="#2f7a3b"><ellipse cy="-28" rx="17" ry="32"/><ellipse cy="-28" rx="17" ry="32" transform="rotate(120)"/><ellipse cy="-28" rx="17" ry="32" transform="rotate(240)"/></g>
+              <g fill="#4fa251"><ellipse cy="-23" rx="13" ry="25" transform="rotate(60)"/><ellipse cy="-23" rx="13" ry="25" transform="rotate(180)"/><ellipse cy="-23" rx="13" ry="25" transform="rotate(300)"/></g>
+              <circle r="7" fill="#8fce7d"/>
+            </g>
+            <g id="weed">
+              <path d="M0-38 7-9 33-22 12 4 34 26 6 13-4 40-8 12-36 20-13 1-30-24-6-10Z" fill="#2b1a10" opacity=".35" transform="translate(7 9)"/>
+              <path d="M0-38 7-9 33-22 12 4 34 26 6 13-4 40-8 12-36 20-13 1-30-24-6-10Z" fill="#b9c24a"/>
+            </g>
+            <g id="box">
+              <rect x="-52" y="-52" width="104" height="104" fill="none" stroke="#fff" stroke-width="5"/>
+              <rect x="-54.5" y="-84" width="78" height="34" fill="#fff"/>
+              <text x="-45" y="-60" font-size="23" font-weight="700" fill="#5d1725">weed</text>
+            </g>
+          </defs>
+          <rect width="800" height="640" fill="url(#soil)"/>
+          <path d="M265 0v640M535 0v640" stroke="#472d1e" stroke-width="64" opacity=".35"/>
+          <use href="#crop" x="130" y="60"/><use href="#crop" x="130" y="190"/><use href="#crop" x="130" y="320"/><use href="#crop" x="130" y="450"/><use href="#crop" x="130" y="580"/>
+          <use href="#crop" x="400" y="30"/><use href="#crop" x="400" y="160"/><use href="#crop" x="400" y="290"/><use href="#crop" x="400" y="420"/><use href="#crop" x="400" y="550"/>
+          <use href="#crop" x="670" y="70"/><use href="#crop" x="670" y="200"/><use href="#crop" x="670" y="330"/><use href="#crop" x="670" y="460"/><use href="#crop" x="670" y="590"/>
+          <use href="#weed" x="262" y="208"/><use href="#weed" x="268" y="470"/><use href="#weed" x="536" y="350"/>
+          <circle cx="536" cy="350" r="66" fill="#cfe9f7" opacity=".45"/>
+          <path d="M548 372H800v26H548z" fill="#1d120b" opacity=".35"/>
+          <path d="M536 337H800v26H536z" fill="#c9ccd1"/><path d="M536 337H800v7H536z" fill="#f1f2f4"/>
+          <circle cx="536" cy="350" r="21" fill="#3a3d43"/><circle cx="536" cy="350" r="9" fill="#cfe9f7"/>
+          <use href="#box" x="262" y="208"/><use href="#box" x="268" y="470"/><use href="#box" x="536" y="350"/>
+        </svg>
+          </div>
+          <h3><a href="#neco">Project N.E.C.O.</a></h3>
+          <p class="meta">Senior design capstone, 2026 to present</p>
+          <p>An autonomous robot that finds weeds in row crops and sprays only those plants.</p>
+          <p class="more" aria-hidden="true">View details</p>
+        </article>
+        <article class="card">
+          <div class="art">
+            <img src="assets/drill-pcb.webp" width="1032" height="580" alt="Circuit board layout with two Arduino Nanos, two relays and screw terminals">
+          </div>
+          <h3><a href="#drill">Automated drill for Beds For Kids</a></h3>
+          <p class="meta">Volunteer project, 2026 to present</p>
+          <p>A pneumatic drill that positions, clamps and drills bed legs on its own.</p>
+          <p class="more" aria-hidden="true">View details</p>
+        </article>
+        <article class="card">
+          <div class="art closeup">
+            <canvas class="led" width="64" height="128" data-guesses="LOGIC PIXEL CODES" role="img" aria-label="Close-up of Wordle tiles on an LED matrix"></canvas>
+          </div>
+          <h3><a href="#wordle">Wordle LED matrix game</a></h3>
+          <p class="meta">Spring 2026</p>
+          <p>The daily Wordle, played on a Raspberry Pi and a 128×64 LED panel.</p>
+          <p class="more" aria-hidden="true">View details</p>
+        </article>
+        <article class="card">
+          <div class="art">
+            <svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of a monitor showing a geometric test pattern">
+              <rect width="640" height="360" fill="#d5d8dc"/><path d="M0 306h640v54H0z" fill="#b4b8be"/>
+              <path d="M284 276h72l12 46h-96z" fill="#6d727a"/><path d="M236 320h168v10H236z" fill="#4b4f56"/>
+              <rect x="116" y="32" width="408" height="250" rx="8" fill="#1b1d21"/>
+              <svg x="128" y="44" width="384" height="216" viewBox="0 0 16 9">
+                <path fill="#fff" d="M0 0h2v9H0z"/><path fill="#ff0" d="M2 0h2v9H2z"/><path fill="#0ff" d="M4 0h2v9H4z"/><path fill="#0f0" d="M6 0h2v9H6z"/><path fill="#f0f" d="M8 0h2v9H8z"/><path fill="#f00" d="M10 0h2v9h-2z"/><path fill="#00f" d="M12 0h2v9h-2z"/><path d="M14 0h2v9h-2z"/>
+                <path d="M8 .7 11.8 4.5 8 8.3 4.2 4.5z"/><circle cx="8" cy="4.5" r="2.3" fill="#fff"/><path fill="#f00" d="M7 3.5h2v2H7z"/>
+              </svg>
+            </svg>
+          </div>
+          <h3><a href="#vga">FPGA VGA display controller</a></h3>
+          <p class="meta">Fall 2025</p>
+          <p>A Verilog controller that drives a 1920×1080, 60 Hz picture straight from an FPGA.</p>
+          <p class="more" aria-hidden="true">View details</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="experience" id="experience">
+      <h2>Experience</h2>
+      <article>
+        <div>
+          <h3>Beds For Kids Starkville</h3>
+          <p class="meta">Automation and manufacturing engineer (volunteer)<br>January 2026 to present</p>
+        </div>
+        <div>
+          <p>I designed and manage an automated pneumatic drill that speeds up building beds for children in need. An Arduino Nano running my C++ code coordinates its stepper motors and industrial hardware.</p>
+          <p><a href="#drill">How the drill works</a></p>
+        </div>
+        <dl class="figures">
+          <div><dt>faster production</dt><dd>25%</dd></div>
+          <div><dt>better alignment</dt><dd>70%</dd></div>
+        </dl>
+      </article>
+      <article>
+        <div>
+          <h3>Mississippi State Data Services</h3>
+          <p class="meta">Student worker<br>May 2026 to present</p>
+        </div>
+        <div>
+          <p>I research and correct alumni records. I wrote a Python script that turns address data into Excel-ready output for batches of about 300 records.</p>
+        </div>
+        <dl class="figures">
+          <div><dt>faster address research</dt><dd>75%</dd></div>
+        </dl>
+      </article>
+    </section>
+
+    <section class="about" id="about">
+      <h2>About</h2>
+      <div class="columns">
+        <div>
+          <h3>Education</h3>
+          <p><strong>Mississippi State University</strong><br>BS in Computer Engineering, May 2027<br>Minors in Mathematics and Industrial Engineering<br>GPA 3.67/4.00</p>
+          <h3>Honors and community</h3>
+          <ul class="plain">
+            <li>Eagle Scout</li>
+            <li>Eta Kappa Nu member</li>
+            <li>Luckyday Scholar</li>
+            <li>Mississippi State Alumni Delegate</li>
+            <li>Habitat for Humanity ReStore volunteer</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Skills</h3>
+          <dl class="skills">
+            <div><dt>Languages</dt><dd>C, C++, Python, Verilog, SystemVerilog, Assembly, Bash, MATLAB</dd></div>
+            <div><dt>Hardware</dt><dd>Jetson Orin NX, Raspberry Pi, ESP32, Arduino, Teensy 4.1, DE10-Lite and Basys 3 FPGAs</dd></div>
+            <div><dt>Embedded</dt><dd>CAN and CAN FD, UART, I2C, RS-485, GMSL2, HUB75, Linux kernel modules, device trees</dd></div>
+            <div><dt>Tools and lab</dt><dd>KiCad, Docker, Git, Quartus, Vivado, oscilloscope, multimeter, function generator, soldering</dd></div>
+          </dl>
+        </div>
       </div>
     </section>
   </main>
 
-  <!-- Footer -->
-  <footer>
-    <div class="container">
-      <p>&copy; 2025 Your Name. All rights reserved.</p>
+  <!-- Project details. Each card links to #id, and site.js opens the matching dialog. -->
+  <dialog id="neco" aria-labelledby="neco-title">
+    <form method="dialog"><button>Close</button></form>
+    <div class="detail">
+      <h2 id="neco-title">Project N.E.C.O.</h2>
+      <p class="meta">Senior design capstone, 2026 to present. I work on perception and decision in a six-person team.</p>
+      <img src="assets/neco-model.webp" width="638" height="525" loading="lazy" alt="3D model of the robot: four large wheels, a herbicide tank, a spray arm and a camera mast">
+      <section>
+        <h3>Problem</h3>
+        <div>
+          <p>Herbicide is often sprayed from ATVs and tractors, which puts workers close to both the vehicle and the chemicals. We're building a robot that follows the crop rows itself and sprays only the weeds.</p>
+        </div>
+      </section>
+      <section>
+        <h3>What I did</h3>
+        <div>
+          <ul>
+            <li>Trained a YOLO26s model to find five common Southern weeds, using 8,956 images from public datasets.</li>
+            <li>Built its TensorRT engine for the Jetson Orin NX's deep learning accelerator (DLA), which leaves the GPU free for navigation. The DLA can't run attention layers, so the model uses convolutional blocks in their place.</li>
+            <li>Got the Orbbec depth camera working over GMSL2. Its deserializer was wired to a different I2C channel than the vendor's configuration expected, so I corrected the device tree and rebuilt the Linux kernel modules.</li>
+            <li>Co-wrote the design report and Final Design Review, and presented the robot to the university's ECE advisory board.</li>
+            <li>Now connecting the Jetson to a Teensy 4.1 over CAN FD for drive-motor and spray-arm control, and helping with vSLAM and RTK GNSS navigation.</li>
+          </ul>
+        </div>
+      </section>
+      <section>
+        <h3>Result</h3>
+        <div>
+          <dl class="figures">
+            <div><dt>of weeds found (target: 75%)</dt><dd>78.5%</dd></div>
+            <div><dt>of 1,348 crop plants hit</dt><dd>0</dd></div>
+            <div><dt>per frame on the DLA</dt><dd>12 ms</dd></div>
+          </dl>
+          <p>The trained model scores 0.84 mAP50 on 2,036 validation images, and 0.78 once compressed to run on the robot.</p>
+          <p>These results come from public dataset images. The subsystems run as separate demos today, and field testing is planned for spring 2027.</p>
+        </div>
+      </section>
+      <section>
+        <h3>Links</h3>
+        <div>
+          <p>The code is in a private team repository.</p>
+        </div>
+      </section>
     </div>
+  </dialog>
+  <dialog id="drill" aria-labelledby="drill-title">
+    <form method="dialog"><button>Close</button></form>
+    <div class="detail">
+      <h2 id="drill-title">Automated drill for Beds For Kids</h2>
+      <p class="meta">Volunteer project, January 2026 to present</p>
+      <section>
+        <h3>Problem</h3>
+        <div>
+          <p>Beds For Kids Starkville builds beds for children in need. Every leg needs accurately placed holes: ten in a bunk-bed leg and four in a 24-inch leg.</p>
+        </div>
+      </section>
+      <section>
+        <h3>What I did</h3>
+        <div>
+          <ul>
+            <li>Wrote the C++ firmware for an Arduino Nano, using the AccelStepper library. One button press runs a whole leg: move, clamp, drill and retract at each hole.</li>
+            <li>Put air-pressure monitoring on a second Arduino. The drill won't start below 100 PSI, and it shuts off and sounds an alarm if pressure falls below 80 PSI.</li>
+            <li>Added checks that the clamp has really closed before drilling and really opened before moving.</li>
+            <li>Designed test boards in KiCad that join both Arduinos to the relays, sensors and motor drivers, then soldered and debugged them.</li>
+          </ul>
+        </div>
+      </section>
+      <section>
+        <h3>Result</h3>
+        <div>
+          <dl class="figures">
+            <div><dt>faster production</dt><dd>25%</dd></div>
+            <div><dt>better alignment</dt><dd>70%</dd></div>
+          </dl>
+        </div>
+      </section>
+    </div>
+  </dialog>
+  <dialog id="wordle" aria-labelledby="wordle-title">
+    <form method="dialog"><button>Close</button></form>
+    <div class="detail">
+      <h2 id="wordle-title">Wordle LED matrix game</h2>
+      <p class="meta">Spring 2026</p>
+      <section>
+        <h3>Problem</h3>
+        <div>
+          <p>Play each day's Wordle on an LED panel, with the new puzzle, the statistics and the start-up all handled automatically.</p>
+        </div>
+      </section>
+      <section>
+        <h3>What I did</h3>
+        <div>
+          <ul>
+            <li>Wrote the game in C++ for a Raspberry Pi Zero 2 W and a 128×64 HUB75 panel, with keyboard input.</li>
+            <li>Animated the tile flips, pops and shakes, using double-buffered frames synced to the display.</li>
+            <li>Wrote a Python script that fetches each day's puzzle from the New York Times on a cron schedule.</li>
+            <li>Wrote a shell installer that sets up the dependencies, builds the game and schedules it.</li>
+          </ul>
+        </div>
+      </section>
+      <section>
+        <h3>Result</h3>
+        <div>
+          <p>The panel loads a new puzzle at 12:01 each night, turns on at a time you choose, and tracks games played, wins and streaks. The code is public, with setup instructions.</p>
+        </div>
+      </section>
+      <section>
+        <h3>Links</h3>
+        <div>
+          <p><a href="https://github.com/mmccoy13/rpi-led-wordle">Code and setup guide on GitHub</a></p>
+        </div>
+      </section>
+    </div>
+  </dialog>
+  <dialog id="vga" aria-labelledby="vga-title">
+    <form method="dialog"><button>Close</button></form>
+    <div class="detail">
+      <h2 id="vga-title">FPGA VGA display controller</h2>
+      <p class="meta">Fall 2025</p>
+      <section>
+        <h3>Problem</h3>
+        <div>
+          <p>A 1920×1080 picture at 60 Hz needs a 148.5 MHz pixel clock. The FPGA's logic has to keep up with that clock, or the picture flickers.</p>
+        </div>
+      </section>
+      <section>
+        <h3>What I did</h3>
+        <div>
+          <ul>
+            <li>Wrote the display controller in Verilog for an Intel DE10-Lite board.</li>
+            <li>Used Intel's ALTPLL block to generate the pixel clock.</li>
+            <li>Built a rendering engine in hardware that draws geometric shapes and moving patterns.</li>
+          </ul>
+        </div>
+      </section>
+      <section>
+        <h3>Result</h3>
+        <div>
+          <p>Flicker-free 1920×1080 output at 60 Hz, with timing closed in Quartus Prime.</p>
+        </div>
+      </section>
+    </div>
+  </dialog>
+
+  <footer id="contact">
+    <h2>Get in touch</h2>
+    <p class="actions">
+      <a class="button" href="https://www.linkedin.com/in/mylesamccoy">LinkedIn</a>
+      <a class="button outline" href="https://github.com/mmccoy13">GitHub</a>
+      <a class="button outline" href="Myles_McCoy_Resume.pdf">Resume (PDF)</a>
+    </p>
+    <p class="small">© 2026 Myles McCoy</p>
   </footer>
-
-  <!-- JavaScript for Auto-Hiding Header -->
-  <script>
-    // Track last scroll position
-    let lastScrollTop = 0;
-    const header = document.getElementById("header");
-
-    window.addEventListener("scroll", () => {
-      let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-      if (scrollTop > lastScrollTop) {
-        // If scrolling down, add the hidden class
-        header.classList.add("hidden");
-      } else {
-        // If scrolling up, remove the hidden class
-        header.classList.remove("hidden");
-      }
-      lastScrollTop = scrollTop;
-    });
-  </script>
 </body>
 </html>
