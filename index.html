@@ -105,15 +105,7 @@
         </article>
         <article class="card">
           <div class="art">
-            <svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of a monitor showing a geometric test pattern">
-              <rect width="640" height="360" fill="#d5d8dc"/><path d="M0 306h640v54H0z" fill="#b4b8be"/>
-              <path d="M284 276h72l12 46h-96z" fill="#6d727a"/><path d="M236 320h168v10H236z" fill="#4b4f56"/>
-              <rect x="116" y="32" width="408" height="250" rx="8" fill="#1b1d21"/>
-              <svg x="128" y="44" width="384" height="216" viewBox="0 0 16 9">
-                <path fill="#fff" d="M0 0h2v9H0z"/><path fill="#ff0" d="M2 0h2v9H2z"/><path fill="#0ff" d="M4 0h2v9H4z"/><path fill="#0f0" d="M6 0h2v9H6z"/><path fill="#f0f" d="M8 0h2v9H8z"/><path fill="#f00" d="M10 0h2v9h-2z"/><path fill="#00f" d="M12 0h2v9h-2z"/><path d="M14 0h2v9h-2z"/>
-                <path d="M8 .7 11.8 4.5 8 8.3 4.2 4.5z"/><circle cx="8" cy="4.5" r="2.3" fill="#fff"/><path fill="#f00" d="M7 3.5h2v2H7z"/>
-              </svg>
-            </svg>
+            <img src="assets/vga-frame.webp" width="1280" height="720" alt="Repeating color gradients, as drawn by the controller">
           </div>
           <h3><a href="#vga">FPGA VGA display controller</a></h3>
           <p class="meta">Fall 2025</p>
@@ -266,6 +258,12 @@
           <p>The holes also go in straight down, where a person drilling by hand usually goes in at a slight angle.</p>
         </div>
       </section>
+      <section>
+        <h3>Links</h3>
+        <div>
+          <p><a href="https://github.com/mmccoy13/beds-for-kids-drill">Firmware and circuit board on GitHub</a></p>
+        </div>
+      </section>
     </div>
   </dialog>
   <dialog id="wordle" aria-labelledby="wordle-title">
@@ -327,23 +325,30 @@
         <h3>What I did</h3>
         <div>
           <ul>
-            <li>Wrote the display controller in Verilog for an Intel DE10-Lite board.</li>
-            <li>Used Intel's ALTPLL block to generate the pixel clock.</li>
-            <li>Built a rendering engine in hardware that draws geometric shapes and moving patterns.</li>
+            <li>Built the display controller in Verilog for an Intel DE10-Lite board, starting from the board maker's VGA demo.</li>
+            <li>Set up Intel's ALTPLL block to generate the pixel clock from the board's own.</li>
+            <li>Drew color gradients that shift with every frame, entirely in hardware.</li>
+            <li>Checked the sync timing and every pixel of three full frames with a testbench.</li>
           </ul>
         </div>
       </section>
       <section>
         <h3>Hardest part</h3>
         <div>
-          <p><strong>Raising the clock.</strong> The board supplies 50 MHz, and 1080p at 60 Hz needs 148.5 MHz.</p>
-          <p><strong>Working out the dithering.</strong> The board's VGA output has only 4 bits per color, so in-between shades have to be dithered.</p>
+          <p><strong>Raising the clock.</strong> The board supplies 50 MHz, and 1080p at 60 Hz needs about 148.5 MHz.</p>
+          <p><strong>Working out the dithering.</strong> Colors are computed at 8 bits each, but the board's VGA output has only 4. The leftover bits are compared with a small repeating pattern to decide which pixels round up, so gradients look smoother.</p>
         </div>
       </section>
       <section>
         <h3>Result</h3>
         <div>
-          <p>Flicker-free 1920×1080 output at 60 Hz, with timing closed in Quartus Prime.</p>
+          <p>Flicker-free 1920×1080 output at 60 Hz, with timing closed in Quartus Prime. It uses 151 of the chip's 49,760 logic elements.</p>
+        </div>
+      </section>
+      <section>
+        <h3>Links</h3>
+        <div>
+          <p><a href="https://github.com/mmccoy13/fpga-vga-display">Verilog source on GitHub</a></p>
         </div>
       </section>
     </div>
