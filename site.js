@@ -64,35 +64,68 @@ for (const canvas of document.querySelectorAll(".led")) {
 
 // Project panels. The URL hash follows the open panel, so #neco can be linked to
 // directly and the Back button closes it.
+let returnTo = null; // the link that gets focus back when the panel closes
+
 function panelFor(hash) {
   const target = document.getElementById(hash.slice(1));
   return target instanceof HTMLDialogElement ? target : null;
 }
 
-function syncPanel() {
-  document.querySelector("dialog[open]")?.close();
-  panelFor(location.hash)?.showModal();
+function openPanel(panel, link) {
+  // A panel opened from a shared URL has no link behind it, so use its card.
+  returnTo = link ?? document.querySelector(`.card a[href="#${panel.id}"]`);
+  const root = document.documentElement;
+  root.style.setProperty("--scrollbar", `${innerWidth - root.clientWidth}px`);
+  panel.showModal();
 }
 
-// Opening the panel here, not by following the link, lets focus return to the link on close.
+function syncPanel() {
+  const open = document.querySelector("dialog[open]"), wanted = panelFor(location.hash);
+  if (open === wanted) return;
+  open?.close();
+  if (wanted) openPanel(wanted);
+}
+
 for (const link of document.querySelectorAll('a[href^="#"]')) {
   const panel = panelFor(link.hash);
   if (!panel) continue;
   link.addEventListener("click", (event) => {
+    // Leave "open in a new tab" and similar clicks to the browser.
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
-    history.pushState(null, "", link.hash);
-    panel.showModal();
+    history.pushState({ panel: panel.id }, "", link.hash);
+    openPanel(panel, link);
   });
 }
 
 for (const dialog of document.querySelectorAll("dialog")) {
   dialog.addEventListener("close", () => {
-    if (location.hash === `#${dialog.id}`) history.replaceState(null, "", location.pathname + location.search);
+    if (!document.querySelector("dialog[open]")) returnTo?.focus();
+    // Closed by the Back button: the URL has already changed.
+    if (location.hash !== `#${dialog.id}`) return;
+    // Closed another way: step back over the entry that opening it added, so Back
+    // never lands on a leftover one. A shared URL added none, so only drop its hash.
+    if (history.state?.panel === dialog.id) history.back();
+    else history.replaceState(null, "", location.pathname + location.search);
   });
   // The dialog has no padding, so a click on the element itself is a click on the backdrop.
   dialog.addEventListener("click", (event) => {
     if (event.target === dialog) dialog.close();
   });
 }
+
+// showModal() makes the page behind inert, but Tab can still leave for the browser's
+// own buttons. Wrapping from the last stop to the first keeps it in the panel.
+document.addEventListener("keydown", (event) => {
+  const panel = event.key === "Tab" && document.querySelector("dialog[open]");
+  if (!panel) return;
+  const stops = [...panel.querySelectorAll("a[href], button")];
+  const at = stops.indexOf(document.activeElement);
+  const next = event.shiftKey ? at - 1 : at + 1;
+  if (at >= 0 && stops[next]) return;
+  event.preventDefault();
+  stops.at(event.shiftKey ? -1 : 0).focus();
+});
+
 addEventListener("popstate", syncPanel);
 syncPanel();

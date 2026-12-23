@@ -42,7 +42,7 @@
         <p class="role">Computer Engineering Senior at Mississippi State University</p>
         <p>I work on embedded systems: camera drivers, FPGA logic, motor control and the software that runs on top of them. I graduate in May 2027.</p>
         <p class="links">
-          <a class="button" href="Myles_McCoy_Resume.pdf">View resume</a>
+          <a class="button" href="Myles_McCoy_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume (PDF)</a>
           <a href="https://www.linkedin.com/in/mylesamccoy">LinkedIn</a>
           <a href="https://github.com/mmccoy13">GitHub</a>
           <a href="mailto:mylesmccoy13@gmail.com">Email</a>
@@ -70,12 +70,14 @@
               <path d="M0-38 7-9 33-22 12 4 34 26 6 13-4 40-8 12-36 20-13 1-30-24-6-10Z" fill="#2b1a10" opacity=".35" transform="translate(7 9)"/>
               <path d="M0-38 7-9 33-22 12 4 34 26 6 13-4 40-8 12-36 20-13 1-30-24-6-10Z" fill="#b9c24a"/>
             </g>
-            <g id="box">
+            <g id="box" aria-hidden="true">
               <rect x="-52" y="-52" width="104" height="104" fill="none" stroke="#fff" stroke-width="5"/>
               <rect x="-54.5" y="-84" width="78" height="34" fill="#fff"/>
-              <text x="-45" y="-60" font-size="23" font-weight="700" fill="#5d1725">weed</text>
+              <text x="-45" y="-60" font-size="23" font-weight="700" fill="#5d1725" aria-hidden="true">weed</text>
             </g>
           </defs>
+          <!-- The label on the svg describes the whole scene, so its parts stay hidden from screen readers. -->
+          <g aria-hidden="true">
           <rect width="800" height="640" fill="url(#soil)"/>
           <path d="M265 0v640M535 0v640" stroke="#472d1e" stroke-width="64" opacity=".35"/>
           <use href="#crop" x="130" y="60"/><use href="#crop" x="130" y="190"/><use href="#crop" x="130" y="320"/><use href="#crop" x="130" y="450"/><use href="#crop" x="130" y="580"/>
@@ -87,11 +89,13 @@
           <path d="M536 337H800v26H536z" fill="#c9ccd1"/><path d="M536 337H800v7H536z" fill="#f1f2f4"/>
           <circle cx="536" cy="350" r="21" fill="#3a3d43"/><circle cx="536" cy="350" r="9" fill="#cfe9f7"/>
           <use href="#box" x="262" y="208"/><use href="#box" x="268" y="470"/><use href="#box" x="536" y="350"/>
+          </g>
         </svg>
           </div>
           <h3><a href="#neco">Project N.E.C.O.</a></h3>
           <p class="meta">Senior design capstone, 2026 to present</p>
           <p>An autonomous robot that finds weeds in row crops and sprays only those plants.</p>
+          <ul class="tags" aria-label="Built with"><li>Jetson Orin NX</li><li>TensorRT</li><li>YOLO26</li><li>CAN FD</li></ul>
           <p class="more" aria-hidden="true">View details</p>
         </article>
         <article class="card">
@@ -101,6 +105,7 @@
           <h3><a href="#drill">Automated drill for Beds For Kids</a></h3>
           <p class="meta">Volunteer project, 2026 to present</p>
           <p>A pneumatic drill that positions, clamps and drills bed legs on its own.</p>
+          <ul class="tags" aria-label="Built with"><li>C++</li><li>Arduino Nano</li><li>KiCad</li></ul>
           <p class="more" aria-hidden="true">View details</p>
         </article>
         <article class="card">
@@ -110,6 +115,7 @@
           <h3><a href="#wordle">Wordle LED matrix game</a></h3>
           <p class="meta">Spring 2026</p>
           <p>The daily Wordle, played on a Raspberry Pi and a 128×64 LED panel.</p>
+          <ul class="tags" aria-label="Built with"><li>C++</li><li>Python</li><li>Raspberry Pi</li><li>HUB75</li></ul>
           <p class="more" aria-hidden="true">View details</p>
         </article>
         <article class="card">
@@ -119,6 +125,7 @@
           <h3><a href="#vga">FPGA VGA display controller</a></h3>
           <p class="meta">Fall 2025</p>
           <p>A Verilog controller that drives a 1920×1080, 60 Hz picture straight from an FPGA.</p>
+          <ul class="tags" aria-label="Built with"><li>Verilog</li><li>DE10-Lite</li><li>Quartus Prime</li></ul>
           <p class="more" aria-hidden="true">View details</p>
         </article>
       </div>
@@ -133,12 +140,12 @@
         </div>
         <div>
           <p>I designed and manage an automated pneumatic drill that speeds up building beds for children in need. An Arduino Nano running my C++ code coordinates its stepper motors and industrial hardware.</p>
-          <p><a href="#drill">How the drill works</a></p>
+          <p><a class="tap" href="#drill">How the drill works</a></p>
         </div>
-        <dl class="figures">
-          <div><dt>faster production</dt><dd>25%</dd></div>
-          <div><dt>better alignment</dt><dd>70%</dd></div>
-        </dl>
+        <ul class="figures">
+          <li><strong>25%</strong> faster production</li>
+          <li><strong>70%</strong> better alignment</li>
+        </ul>
       </article>
       <article>
         <div>
@@ -148,9 +155,9 @@
         <div>
           <p>I research and correct alumni records. I wrote a Python script that turns address data into Excel-ready output for batches of about 300 records.</p>
         </div>
-        <dl class="figures">
-          <div><dt>faster address research</dt><dd>75%</dd></div>
-        </dl>
+        <ul class="figures">
+          <li><strong>75%</strong> faster address research</li>
+        </ul>
       </article>
     </section>
 
@@ -217,11 +224,11 @@
       <section>
         <h3>Result</h3>
         <div>
-          <dl class="figures">
-            <div><dt>of weeds found (target: 75%)</dt><dd>78.5%</dd></div>
-            <div><dt>of 1,348 crop plants hit</dt><dd>0</dd></div>
-            <div><dt>per frame on the DLA</dt><dd>12 ms</dd></div>
-          </dl>
+          <ul class="figures">
+            <li><strong>78.5%</strong> of weeds found (target: 75%)</li>
+            <li><strong>0</strong> of 1,348 crop plants hit</li>
+            <li><strong>12 ms</strong> per frame on the DLA</li>
+          </ul>
           <p>Detection results were measured on images from public datasets. The trained model scores 0.84 mAP50 on 2,036 validation images, and 0.78 once compressed to run on the robot.</p>
         </div>
       </section>
@@ -238,6 +245,7 @@
     <div class="detail">
       <h2 id="drill-title">Automated drill for Beds For Kids</h2>
       <p class="meta">Volunteer project, January 2026 to present</p>
+      <img class="wide" src="assets/drill-pcb.webp" width="1200" height="675" loading="lazy" alt="The drill's circuit board layout in KiCad, with two Arduino Nanos on the left and relays, transistors and screw terminals on the right">
       <section>
         <h3>Problem</h3>
         <div>
@@ -264,10 +272,10 @@
       <section>
         <h3>Result</h3>
         <div>
-          <dl class="figures">
-            <div><dt>faster production</dt><dd>25%</dd></div>
-            <div><dt>better alignment</dt><dd>70%</dd></div>
-          </dl>
+          <ul class="figures">
+            <li><strong>25%</strong> faster production</li>
+            <li><strong>70%</strong> better alignment</li>
+          </ul>
           <p>I measured speed over 10 minutes against a person using a drill and a jig. Alignment compares where each hole landed with where it should have been.</p>
           <p>The holes also go in straight down, where a person drilling by hand usually goes in at a slight angle.</p>
         </div>
@@ -275,7 +283,7 @@
       <section>
         <h3>Links</h3>
         <div>
-          <p><a href="https://github.com/mmccoy13/beds-for-kids-drill">Firmware and circuit board on GitHub</a></p>
+          <p><a class="tap" href="https://github.com/mmccoy13/beds-for-kids-drill">Firmware and circuit board on GitHub</a></p>
         </div>
       </section>
     </div>
@@ -319,7 +327,7 @@
       <section>
         <h3>Links</h3>
         <div>
-          <p><a href="https://github.com/mmccoy13/rpi-led-wordle">Code and setup guide on GitHub</a></p>
+          <p><a class="tap" href="https://github.com/mmccoy13/rpi-led-wordle">Code and setup guide on GitHub</a></p>
         </div>
       </section>
     </div>
@@ -329,6 +337,7 @@
     <div class="detail">
       <h2 id="vga-title">FPGA VGA display controller</h2>
       <p class="meta">Fall 2025</p>
+      <img class="wide" src="assets/vga-frame.webp" width="1280" height="720" loading="lazy" alt="One frame from the controller: a grid of tiles, each shading diagonally through bright colors">
       <section>
         <h3>Problem</h3>
         <div>
@@ -362,7 +371,7 @@
       <section>
         <h3>Links</h3>
         <div>
-          <p><a href="https://github.com/mmccoy13/fpga-vga-display">Verilog source on GitHub</a></p>
+          <p><a class="tap" href="https://github.com/mmccoy13/fpga-vga-display">Verilog source on GitHub</a></p>
         </div>
       </section>
     </div>
